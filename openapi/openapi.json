@@ -1,0 +1,3852 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LabTrack API",
+    "description": "\nA REST API over the [labtrack-db](https://github.com/juanbezerra1/labtrack-db) PostgreSQL schema: studies,\nparticipants, sessions, recordings, trials and the devices that made them. All of it is synthetic.\n\n**Authentication.** Send your key in the `X-API-Key` header. A *read* key can call every GET; a *write* key can also\ncreate and change data.\n\n**Errors** are problem documents (RFC 9457, `application/problem+json`). When the database refuses data, the\nproblem names the constraint that did (`constraint`), so `409 room-already-booked` and\n`422 session-before-consent` come from PostgreSQL's own rules, not from a copy of them in Python.\n\n**Lists** are paged with a cursor: pass the `next_cursor` of a page as `cursor` to get the next one.\n\n**Times** carry a UTC offset (`2026-11-30T09:00:00-03:00`); the lab's calendar is `America/Sao_Paulo`.\n",
+    "license": {
+      "name": "MIT"
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Is the API up, and does the database answer?",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/studies": {
+      "get": {
+        "tags": [
+          "studies"
+        ],
+        "summary": "List the studies, with how many participants are where",
+        "operationId": "list_studies_studies_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StudyOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Studies Studies Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/studies/{code}": {
+      "get": {
+        "tags": [
+          "studies"
+        ],
+        "summary": "One study",
+        "operationId": "get_study_studies__code__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 20,
+              "description": "The study code, such as FFB-01.",
+              "examples": [
+                "FFB-01"
+              ],
+              "title": "Code"
+            },
+            "description": "The study code, such as FFB-01."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such study.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/studies/{code}/participants": {
+      "get": {
+        "tags": [
+          "studies"
+        ],
+        "summary": "The participants of a study and how far each one is",
+        "operationId": "study_participants_studies__code__participants_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 20,
+              "description": "The study code, such as FFB-01.",
+              "examples": [
+                "FFB-01"
+              ],
+              "title": "Code"
+            },
+            "description": "The study code, such as FFB-01."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Most items in the page.",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Most items in the page."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The next_cursor of the previous page. Leave it out for the first page.",
+              "title": "Cursor"
+            },
+            "description": "The next_cursor of the previous page. Leave it out for the first page."
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "control",
+                    "intervention"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this group.",
+              "title": "Group"
+            },
+            "description": "Only this group."
+          },
+          {
+            "name": "progress",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "finished",
+                    "withdrawn"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this progress label.",
+              "title": "Progress"
+            },
+            "description": "Only this progress label."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_ProgressOut_"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such study.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/studies/{code}/enrollments": {
+      "post": {
+        "tags": [
+          "studies"
+        ],
+        "summary": "Enroll a participant in a study",
+        "operationId": "enroll_studies__code__enrollments_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 20,
+              "description": "The study code, such as FFB-01.",
+              "examples": [
+                "FFB-01"
+              ],
+              "title": "Code"
+            },
+            "description": "The study code, such as FFB-01."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrollmentIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such study.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The participant is already enrolled in this study.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid, or the participant does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/participants": {
+      "get": {
+        "tags": [
+          "participants"
+        ],
+        "summary": "List the participants, in the order they were registered",
+        "operationId": "list_participants_participants_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Most items in the page.",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Most items in the page."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The next_cursor of the previous page. Leave it out for the first page.",
+              "title": "Cursor"
+            },
+            "description": "The next_cursor of the previous page. Leave it out for the first page."
+          },
+          {
+            "name": "withdrawn",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "true: only who withdrew; false: only who did not.",
+              "title": "Withdrawn"
+            },
+            "description": "true: only who withdrew; false: only who did not."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_ParticipantOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "participants"
+        ],
+        "summary": "Register a participant",
+        "description": "The code must be new (409 otherwise). The database checks the rest: birth year, sex, hand and dates.",
+        "operationId": "create_participant_participants_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParticipantIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParticipantOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/participants/{code}": {
+      "get": {
+        "tags": [
+          "participants"
+        ],
+        "summary": "One participant and their studies",
+        "operationId": "get_participant_participants__code__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 20,
+              "description": "The participant code, such as P0042.",
+              "examples": [
+                "P0042"
+              ],
+              "title": "Code"
+            },
+            "description": "The participant code, such as P0042."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParticipantDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such participant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/researchers": {
+      "get": {
+        "tags": [
+          "researchers"
+        ],
+        "summary": "The researchers, optionally only those employed on a day",
+        "description": "Use it to find the researcher_id that POST /sessions asks for. employed_on keeps the people who can run a session on that day: hired on or before it, and not yet gone (left_on is the first day they are not employed).",
+        "operationId": "list_researchers_researchers_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Most items in the page.",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Most items in the page."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The next_cursor of the previous page. Leave it out for the first page.",
+              "title": "Cursor"
+            },
+            "description": "The next_cursor of the previous page. Leave it out for the first page."
+          },
+          {
+            "name": "employed_on",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A day, such as 2026-12-01.",
+              "title": "Employed On"
+            },
+            "description": "A day, such as 2026-12-01."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_ResearcherOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "List sessions, newest first, with filters",
+        "operationId": "list_sessions_sessions_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Most items in the page.",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Most items in the page."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The next_cursor of the previous page. Leave it out for the first page.",
+              "title": "Cursor"
+            },
+            "description": "The next_cursor of the previous page. Leave it out for the first page."
+          },
+          {
+            "name": "study",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Study code, such as FFB-01.",
+              "title": "Study"
+            },
+            "description": "Study code, such as FFB-01."
+          },
+          {
+            "name": "participant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Participant code, such as P0042.",
+              "title": "Participant"
+            },
+            "description": "Participant code, such as P0042."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "scheduled",
+                    "completed",
+                    "cancelled",
+                    "no_show"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this status.",
+              "title": "Status"
+            },
+            "description": "Only this status."
+          },
+          {
+            "name": "room",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^R[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this room, such as R03.",
+              "title": "Room"
+            },
+            "description": "Only this room, such as R03."
+          },
+          {
+            "name": "starts_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only sessions that start at or after this moment. Needs a UTC offset; write + as %2B.",
+              "title": "Starts From"
+            },
+            "description": "Only sessions that start at or after this moment. Needs a UTC offset; write + as %2B."
+          },
+          {
+            "name": "starts_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only sessions that start before this moment (same format).",
+              "title": "Starts To"
+            },
+            "description": "Only sessions that start before this moment (same format)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_SessionRow_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Schedule a session",
+        "description": "Books a room and devices for a visit. Refused with 409 when the room is taken at that time or the visit number exists, and with 422 when the participant is not enrolled, the session is outside the consent, enrollment or study dates, the researcher was not employed that day, a device was retired, or the visit would start before an earlier visit.",
+        "operationId": "create_session_sessions_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The data conflicts with the current state: a room or a visit already taken.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid, or the data breaks a rule of the lab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "One session, with devices and recordings",
+        "operationId": "get_session_sessions__session_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The session number.",
+              "title": "Session Id"
+            },
+            "description": "The session number."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Cancel a session, or mark that the participant did not come",
+        "operationId": "update_session_sessions__session_id__patch",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The session number.",
+              "title": "Session Id"
+            },
+            "description": "The session number."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The data conflicts with the current state: a room or a visit already taken.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid, or the data breaks a rule of the lab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/{session_id}/complete": {
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Complete a session by delivering its recordings",
+        "description": "A completed session has at least one recording, and a recording only exists for a completed session, so both happen in one transaction: the recordings are stored and the status changes together, or nothing does.",
+        "operationId": "complete_session_sessions__session_id__complete_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The session number.",
+              "title": "Session Id"
+            },
+            "description": "The session number."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The data conflicts with the current state: a room or a visit already taken.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid, or the data breaks a rule of the lab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recordings/{recording_id}": {
+      "get": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "One recording",
+        "operationId": "get_recording_recordings__recording_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recording_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The recording number.",
+              "title": "Recording Id"
+            },
+            "description": "The recording number."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such recording.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "Set the quality-control result of a recording",
+        "operationId": "set_qc_recordings__recording_id__patch",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recording_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The recording number.",
+              "title": "Recording Id"
+            },
+            "description": "The recording number."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QcPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such recording.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/{session_id}/recordings": {
+      "post": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "Add a recording to a completed session",
+        "description": "To deliver the first recordings of a scheduled session, use POST /sessions/{id}/complete instead.",
+        "operationId": "add_recording_sessions__session_id__recordings_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The session number.",
+              "title": "Session Id"
+            },
+            "description": "The session number."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The data conflicts with what is stored: a block, a file or a trial number.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid, or the data breaks a rule of the lab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recordings/{recording_id}/trials": {
+      "get": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "The trials of a recording, in order, optionally with their feature values",
+        "operationId": "list_trials_recordings__recording_id__trials_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recording_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The recording number.",
+              "title": "Recording Id"
+            },
+            "description": "The recording number."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Most items in the page.",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Most items in the page."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The next_cursor of the previous page. Leave it out for the first page.",
+              "title": "Cursor"
+            },
+            "description": "The next_cursor of the previous page. Leave it out for the first page."
+          },
+          {
+            "name": "valid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only valid trials (true) or only rejected ones (false).",
+              "title": "Valid"
+            },
+            "description": "Only valid trials (true) or only rejected ones (false)."
+          },
+          {
+            "name": "condition",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this experimental condition.",
+              "title": "Condition"
+            },
+            "description": "Only this experimental condition."
+          },
+          {
+            "name": "include_features",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Add the feature values of each trial. Then limit is at most 50.",
+              "default": false,
+              "title": "Include Features"
+            },
+            "description": "Add the feature values of each trial. Then limit is at most 50."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_TrialOut_"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such recording.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The query is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "Add trials, with their feature values, to a recording",
+        "description": "All or nothing: one bad trial and none is stored. A feature is named as in lab.feature_def and must belong to the recording's modality; its channel_no must be one of the recording's channels; a trial must end before the recording does.",
+        "operationId": "add_trials_recordings__recording_id__trials_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recording_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The recording number.",
+              "title": "Recording Id"
+            },
+            "description": "The recording number."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrialsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrialsCreated"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The data conflicts with what is stored: a block, a file or a trial number.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid, or the data breaks a rule of the lab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such recording.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices": {
+      "get": {
+        "tags": [
+          "devices"
+        ],
+        "summary": "The devices, with the state of their calibration",
+        "operationId": "list_devices_devices_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "emg_amplifier",
+                    "eeg_amplifier",
+                    "dynamometer",
+                    "stimulator"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this kind of device.",
+              "title": "Kind"
+            },
+            "description": "Only this kind of device."
+          },
+          {
+            "name": "calibration_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "retired",
+                    "never_calibrated",
+                    "overdue",
+                    "due_soon",
+                    "ok"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only devices in this state.",
+              "title": "Calibration Status"
+            },
+            "description": "Only devices in this state."
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Judge 'overdue' and 'due soon' as of this day. Default: today in the lab's time zone.",
+              "title": "As Of"
+            },
+            "description": "Judge 'overdue' and 'due soon' as of this day. Default: today in the lab's time zone."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices/{device_id}": {
+      "get": {
+        "tags": [
+          "devices"
+        ],
+        "summary": "One device and its calibration history",
+        "operationId": "get_device_devices__device_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "description": "The device number.",
+              "title": "Device Id"
+            },
+            "description": "The device number."
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Judge 'overdue' and 'due soon' as of this day. Default: today in the lab's time zone.",
+              "title": "As Of"
+            },
+            "description": "Judge 'overdue' and 'due soon' as of this day. Default: today in the lab's time zone."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/monthly-throughput": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Sessions, recordings and hours recorded per month and study",
+        "description": "Read from the materialized view lab.mv_monthly_throughput. A materialized view stores its result: it is as fresh as the last REFRESH MATERIALIZED VIEW, which the API does not run (its database role is not the view's owner). `labtrack seed` refreshes it; a nightly job would, in a real lab.",
+        "operationId": "monthly_throughput_reports_monthly_throughput_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "study",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this study code.",
+              "title": "Study"
+            },
+            "description": "Only this study code."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ThroughputRow"
+                  },
+                  "title": "Response Monthly Throughput Reports Monthly Throughput Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/uncalibrated-recordings": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Devices that made recordings on days no passed calibration covered",
+        "description": "A data-quality finding, not an error: no constraint can know a device's calibration state at the time of a recording. Uses the flag device_calibrated of the star-schema view bi.fact_recording.",
+        "operationId": "uncalibrated_recordings_reports_uncalibrated_recordings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UncalibratedRow"
+                  },
+                  "type": "array",
+                  "title": "Response Uncalibrated Recordings Reports Uncalibrated Recordings Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalibrationOut": {
+        "properties": {
+          "calibration_id": {
+            "type": "integer",
+            "title": "Calibration Id"
+          },
+          "performed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Performed On"
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date",
+            "title": "Valid Until"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "performed_by": {
+            "type": "string",
+            "title": "Performed By"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "calibration_id",
+          "performed_on",
+          "valid_until",
+          "passed",
+          "performed_by",
+          "notes"
+        ],
+        "title": "CalibrationOut"
+      },
+      "ChannelIn": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Label",
+            "examples": [
+              "biceps_L"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "uV",
+              "mV",
+              "V",
+              "N"
+            ],
+            "title": "Unit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "unit"
+        ],
+        "title": "ChannelIn"
+      },
+      "ChannelOut": {
+        "properties": {
+          "channel_no": {
+            "type": "integer",
+            "title": "Channel No"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "channel_no",
+          "label",
+          "unit"
+        ],
+        "title": "ChannelOut"
+      },
+      "CompleteIn": {
+        "properties": {
+          "recordings": {
+            "items": {
+              "$ref": "#/components/schemas/RecordingIn"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Recordings",
+            "description": "A completed session has at least one recording."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "recordings"
+        ],
+        "title": "CompleteIn"
+      },
+      "DeviceDetail": {
+        "properties": {
+          "device_id": {
+            "type": "integer",
+            "title": "Device Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "emg_amplifier",
+              "eeg_amplifier",
+              "dynamometer",
+              "stimulator"
+            ],
+            "title": "Kind"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "serial_no": {
+            "type": "string",
+            "title": "Serial No"
+          },
+          "home_room": {
+            "type": "string",
+            "title": "Home Room"
+          },
+          "last_passed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Passed On"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "calibration_status": {
+            "type": "string",
+            "enum": [
+              "retired",
+              "never_calibrated",
+              "overdue",
+              "due_soon",
+              "ok"
+            ],
+            "title": "Calibration Status"
+          },
+          "days_overdue": {
+            "type": "integer",
+            "title": "Days Overdue"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "calibrations": {
+            "items": {
+              "$ref": "#/components/schemas/CalibrationOut"
+            },
+            "type": "array",
+            "title": "Calibrations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "kind",
+          "model",
+          "serial_no",
+          "home_room",
+          "last_passed_on",
+          "valid_until",
+          "calibration_status",
+          "days_overdue",
+          "as_of",
+          "calibrations"
+        ],
+        "title": "DeviceDetail"
+      },
+      "DeviceList": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of",
+            "description": "The day 'overdue' and 'due soon' were judged against."
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DeviceStatus"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "items"
+        ],
+        "title": "DeviceList"
+      },
+      "DeviceRef": {
+        "properties": {
+          "device_id": {
+            "type": "integer",
+            "title": "Device Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "emg_amplifier",
+              "eeg_amplifier",
+              "dynamometer",
+              "stimulator"
+            ],
+            "title": "Kind"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "serial_no": {
+            "type": "string",
+            "title": "Serial No"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "kind",
+          "model",
+          "serial_no"
+        ],
+        "title": "DeviceRef"
+      },
+      "DeviceStatus": {
+        "properties": {
+          "device_id": {
+            "type": "integer",
+            "title": "Device Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "emg_amplifier",
+              "eeg_amplifier",
+              "dynamometer",
+              "stimulator"
+            ],
+            "title": "Kind"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "serial_no": {
+            "type": "string",
+            "title": "Serial No"
+          },
+          "home_room": {
+            "type": "string",
+            "title": "Home Room"
+          },
+          "last_passed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Passed On"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "calibration_status": {
+            "type": "string",
+            "enum": [
+              "retired",
+              "never_calibrated",
+              "overdue",
+              "due_soon",
+              "ok"
+            ],
+            "title": "Calibration Status"
+          },
+          "days_overdue": {
+            "type": "integer",
+            "title": "Days Overdue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "kind",
+          "model",
+          "serial_no",
+          "home_room",
+          "last_passed_on",
+          "valid_until",
+          "calibration_status",
+          "days_overdue"
+        ],
+        "title": "DeviceStatus",
+        "description": "A device and where its calibration stands (from the view lab.v_device_status)."
+      },
+      "EnrollmentIn": {
+        "properties": {
+          "participant_code": {
+            "type": "string",
+            "pattern": "^P[0-9]{4,6}$",
+            "title": "Participant Code",
+            "examples": [
+              "P0042"
+            ]
+          },
+          "group_label": {
+            "type": "string",
+            "enum": [
+              "control",
+              "intervention"
+            ],
+            "title": "Group Label"
+          },
+          "enrolled_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Enrolled On"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "participant_code",
+          "group_label",
+          "enrolled_on"
+        ],
+        "title": "EnrollmentIn"
+      },
+      "FeatureIn": {
+        "properties": {
+          "channel_no": {
+            "type": "integer",
+            "maximum": 256.0,
+            "minimum": 1.0,
+            "title": "Channel No"
+          },
+          "feature": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Feature",
+            "description": "A name from lab.feature_def.",
+            "examples": [
+              "rms"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "channel_no",
+          "feature",
+          "value"
+        ],
+        "title": "FeatureIn"
+      },
+      "FeatureValue": {
+        "properties": {
+          "channel_no": {
+            "type": "integer",
+            "title": "Channel No"
+          },
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "channel_no",
+          "feature",
+          "unit",
+          "value"
+        ],
+        "title": "FeatureValue"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "database": {
+            "type": "string",
+            "title": "Database"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "api_version",
+          "database"
+        ],
+        "title": "Health"
+      },
+      "Page_ParticipantOut_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ParticipantOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor",
+            "description": "Pass it as `cursor` to get the next page; null on the last page."
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Page[ParticipantOut]"
+      },
+      "Page_ProgressOut_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor",
+            "description": "Pass it as `cursor` to get the next page; null on the last page."
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Page[ProgressOut]"
+      },
+      "Page_ResearcherOut_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ResearcherOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor",
+            "description": "Pass it as `cursor` to get the next page; null on the last page."
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Page[ResearcherOut]"
+      },
+      "Page_SessionRow_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SessionRow"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor",
+            "description": "Pass it as `cursor` to get the next page; null on the last page."
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Page[SessionRow]"
+      },
+      "Page_TrialOut_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrialOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor",
+            "description": "Pass it as `cursor` to get the next page; null on the last page."
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Page[TrialOut]"
+      },
+      "ParticipantDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "birth_year": {
+            "type": "integer",
+            "title": "Birth Year"
+          },
+          "sex": {
+            "type": "string",
+            "enum": [
+              "F",
+              "M"
+            ],
+            "title": "Sex"
+          },
+          "dominant_hand": {
+            "type": "string",
+            "enum": [
+              "right",
+              "left",
+              "ambidextrous"
+            ],
+            "title": "Dominant Hand"
+          },
+          "consent_signed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Consent Signed On"
+          },
+          "withdrawn_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Withdrawn On"
+          },
+          "enrollments": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressOut"
+            },
+            "type": "array",
+            "title": "Enrollments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "birth_year",
+          "sex",
+          "dominant_hand",
+          "consent_signed_on",
+          "withdrawn_on",
+          "enrollments"
+        ],
+        "title": "ParticipantDetail"
+      },
+      "ParticipantIn": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^P[0-9]{4,6}$",
+            "title": "Code",
+            "description": "A pseudonym: P and 4 to 6 digits.",
+            "examples": [
+              "P0042"
+            ]
+          },
+          "birth_year": {
+            "type": "integer",
+            "maximum": 2010.0,
+            "minimum": 1930.0,
+            "title": "Birth Year"
+          },
+          "sex": {
+            "type": "string",
+            "enum": [
+              "F",
+              "M"
+            ],
+            "title": "Sex"
+          },
+          "dominant_hand": {
+            "type": "string",
+            "enum": [
+              "right",
+              "left",
+              "ambidextrous"
+            ],
+            "title": "Dominant Hand"
+          },
+          "consent_signed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Consent Signed On"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "birth_year",
+          "sex",
+          "dominant_hand",
+          "consent_signed_on"
+        ],
+        "title": "ParticipantIn"
+      },
+      "ParticipantOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "birth_year": {
+            "type": "integer",
+            "title": "Birth Year"
+          },
+          "sex": {
+            "type": "string",
+            "enum": [
+              "F",
+              "M"
+            ],
+            "title": "Sex"
+          },
+          "dominant_hand": {
+            "type": "string",
+            "enum": [
+              "right",
+              "left",
+              "ambidextrous"
+            ],
+            "title": "Dominant Hand"
+          },
+          "consent_signed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Consent Signed On"
+          },
+          "withdrawn_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Withdrawn On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "birth_year",
+          "sex",
+          "dominant_hand",
+          "consent_signed_on",
+          "withdrawn_on"
+        ],
+        "title": "ParticipantOut"
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "examples": [
+              "urn:labtrack-api:problem:room-already-booked"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "examples": [
+              "The room is already booked at that time"
+            ]
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "examples": [
+              409
+            ]
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "What happened, for a person."
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance",
+            "description": "The path of the request."
+          },
+          "constraint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Constraint",
+            "description": "The database constraint that refused the data, if one did."
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors",
+            "description": "For a 422 about the request: one entry per field."
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status"
+        ],
+        "title": "Problem",
+        "description": "The body of every error response."
+      },
+      "ProgressOut": {
+        "properties": {
+          "study_code": {
+            "type": "string",
+            "title": "Study Code"
+          },
+          "participant_code": {
+            "type": "string",
+            "title": "Participant Code"
+          },
+          "group_label": {
+            "type": "string",
+            "enum": [
+              "control",
+              "intervention"
+            ],
+            "title": "Group Label"
+          },
+          "enrolled_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Enrolled On"
+          },
+          "planned_visits": {
+            "type": "integer",
+            "title": "Planned Visits"
+          },
+          "completed_visits": {
+            "type": "integer",
+            "title": "Completed Visits"
+          },
+          "scheduled_visits": {
+            "type": "integer",
+            "title": "Scheduled Visits"
+          },
+          "missed_visits": {
+            "type": "integer",
+            "title": "Missed Visits"
+          },
+          "last_completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Completed At"
+          },
+          "progress": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "finished",
+              "withdrawn"
+            ],
+            "title": "Progress"
+          }
+        },
+        "type": "object",
+        "required": [
+          "study_code",
+          "participant_code",
+          "group_label",
+          "enrolled_on",
+          "planned_visits",
+          "completed_visits",
+          "scheduled_visits",
+          "missed_visits",
+          "last_completed_at",
+          "progress"
+        ],
+        "title": "ProgressOut",
+        "description": "One enrollment: how far a participant is in a study (from the view lab.v_participant_progress)."
+      },
+      "QcPatch": {
+        "properties": {
+          "qc": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "flagged",
+              "rejected"
+            ],
+            "title": "Qc"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "qc"
+        ],
+        "title": "QcPatch"
+      },
+      "RecordingDetail": {
+        "properties": {
+          "recording_id": {
+            "type": "integer",
+            "title": "Recording Id"
+          },
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id"
+          },
+          "device_id": {
+            "type": "integer",
+            "title": "Device Id"
+          },
+          "device_serial": {
+            "type": "string",
+            "title": "Device Serial"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "emg",
+              "eeg",
+              "force"
+            ],
+            "title": "Modality"
+          },
+          "block_no": {
+            "type": "integer",
+            "title": "Block No"
+          },
+          "sampling_rate_hz": {
+            "type": "integer",
+            "title": "Sampling Rate Hz"
+          },
+          "n_channels": {
+            "type": "integer",
+            "title": "N Channels"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "duration_s": {
+            "type": "number",
+            "title": "Duration S"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "storage_uri": {
+            "type": "string",
+            "title": "Storage Uri"
+          },
+          "qc": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "passed",
+              "flagged",
+              "rejected"
+            ],
+            "title": "Qc"
+          },
+          "n_trials": {
+            "type": "integer",
+            "title": "N Trials"
+          },
+          "n_valid_trials": {
+            "type": "integer",
+            "title": "N Valid Trials"
+          },
+          "valid_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Pct"
+          },
+          "device_calibrated": {
+            "type": "boolean",
+            "title": "Device Calibrated",
+            "description": "Whether a passed calibration covered the device on the recording's day."
+          },
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/ChannelOut"
+            },
+            "type": "array",
+            "title": "Channels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recording_id",
+          "session_id",
+          "device_id",
+          "device_serial",
+          "modality",
+          "block_no",
+          "sampling_rate_hz",
+          "n_channels",
+          "recorded_at",
+          "duration_s",
+          "size_bytes",
+          "sha256",
+          "storage_uri",
+          "qc",
+          "n_trials",
+          "n_valid_trials",
+          "valid_pct",
+          "device_calibrated",
+          "channels"
+        ],
+        "title": "RecordingDetail"
+      },
+      "RecordingIn": {
+        "properties": {
+          "device_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Device Id"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "emg",
+              "eeg",
+              "force"
+            ],
+            "title": "Modality"
+          },
+          "block_no": {
+            "type": "integer",
+            "maximum": 32767.0,
+            "minimum": 1.0,
+            "title": "Block No",
+            "default": 1
+          },
+          "sampling_rate_hz": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Sampling Rate Hz"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "duration_s": {
+            "type": "number",
+            "maximum": 999999.99,
+            "exclusiveMinimum": 0.0,
+            "title": "Duration S"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Size Bytes"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "description": "Lowercase hex of the file's SHA-256."
+          },
+          "storage_uri": {
+            "type": "string",
+            "maxLength": 1000,
+            "pattern": "^(s3|file)://\\S+$",
+            "title": "Storage Uri",
+            "examples": [
+              "s3://lab-data/P0042/v1_emg.edf"
+            ]
+          },
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/ChannelIn"
+            },
+            "type": "array",
+            "maxItems": 256,
+            "minItems": 1,
+            "title": "Channels",
+            "description": "One entry per channel, in order: channel 1 first."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device_id",
+          "modality",
+          "sampling_rate_hz",
+          "recorded_at",
+          "duration_s",
+          "size_bytes",
+          "sha256",
+          "storage_uri",
+          "channels"
+        ],
+        "title": "RecordingIn"
+      },
+      "RecordingRow": {
+        "properties": {
+          "recording_id": {
+            "type": "integer",
+            "title": "Recording Id"
+          },
+          "device_id": {
+            "type": "integer",
+            "title": "Device Id"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "emg",
+              "eeg",
+              "force"
+            ],
+            "title": "Modality"
+          },
+          "block_no": {
+            "type": "integer",
+            "title": "Block No"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "duration_s": {
+            "type": "number",
+            "title": "Duration S"
+          },
+          "qc": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "passed",
+              "flagged",
+              "rejected"
+            ],
+            "title": "Qc"
+          },
+          "n_trials": {
+            "type": "integer",
+            "title": "N Trials"
+          },
+          "n_valid_trials": {
+            "type": "integer",
+            "title": "N Valid Trials"
+          },
+          "valid_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recording_id",
+          "device_id",
+          "modality",
+          "block_no",
+          "recorded_at",
+          "duration_s",
+          "qc",
+          "n_trials",
+          "n_valid_trials",
+          "valid_pct"
+        ],
+        "title": "RecordingRow"
+      },
+      "ResearcherOut": {
+        "properties": {
+          "researcher_id": {
+            "type": "integer",
+            "title": "Researcher Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "pi",
+              "postdoc",
+              "phd",
+              "msc",
+              "technician"
+            ],
+            "title": "Role"
+          },
+          "hired_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Hired On"
+          },
+          "left_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left On",
+            "description": "The first day the person is no longer employed; null while they are."
+          }
+        },
+        "type": "object",
+        "required": [
+          "researcher_id",
+          "full_name",
+          "role",
+          "hired_on",
+          "left_on"
+        ],
+        "title": "ResearcherOut",
+        "description": "Who can run a session. The e-mail address is in the database and not here: nobody needs it to book a visit."
+      },
+      "SessionDetail": {
+        "properties": {
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id"
+          },
+          "study_code": {
+            "type": "string",
+            "title": "Study Code"
+          },
+          "participant_code": {
+            "type": "string",
+            "title": "Participant Code"
+          },
+          "group_label": {
+            "type": "string",
+            "enum": [
+              "control",
+              "intervention"
+            ],
+            "title": "Group Label"
+          },
+          "visit_no": {
+            "type": "integer",
+            "title": "Visit No"
+          },
+          "researcher": {
+            "type": "string",
+            "title": "Researcher"
+          },
+          "room": {
+            "type": "string",
+            "title": "Room"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "duration_min": {
+            "type": "integer",
+            "title": "Duration Min"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "completed",
+              "cancelled",
+              "no_show"
+            ],
+            "title": "Status"
+          },
+          "researcher_id": {
+            "type": "integer",
+            "title": "Researcher Id"
+          },
+          "protocol_version": {
+            "type": "string",
+            "title": "Protocol Version"
+          },
+          "notes": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Notes"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/DeviceRef"
+            },
+            "type": "array",
+            "title": "Devices"
+          },
+          "recordings": {
+            "items": {
+              "$ref": "#/components/schemas/RecordingRow"
+            },
+            "type": "array",
+            "title": "Recordings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "study_code",
+          "participant_code",
+          "group_label",
+          "visit_no",
+          "researcher",
+          "room",
+          "starts_at",
+          "ends_at",
+          "duration_min",
+          "status",
+          "researcher_id",
+          "protocol_version",
+          "notes",
+          "created_at",
+          "updated_at",
+          "devices",
+          "recordings"
+        ],
+        "title": "SessionDetail"
+      },
+      "SessionIn": {
+        "properties": {
+          "study_code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2,6}-[0-9]{2}$",
+            "title": "Study Code",
+            "examples": [
+              "FFB-01"
+            ]
+          },
+          "participant_code": {
+            "type": "string",
+            "pattern": "^P[0-9]{4,6}$",
+            "title": "Participant Code",
+            "examples": [
+              "P0042"
+            ]
+          },
+          "researcher_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Researcher Id"
+          },
+          "visit_no": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Visit No"
+          },
+          "room": {
+            "type": "string",
+            "pattern": "^R[0-9]{2}$",
+            "title": "Room",
+            "examples": [
+              "R03"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At",
+            "description": "With a UTC offset: 2026-11-30T09:00:00-03:00"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "protocol_version": {
+            "type": "string",
+            "pattern": "^v[0-9]+$",
+            "title": "Protocol Version",
+            "default": "v2"
+          },
+          "device_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Device Ids",
+            "description": "The devices booked for the session."
+          },
+          "notes": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "study_code",
+          "participant_code",
+          "researcher_id",
+          "visit_no",
+          "room",
+          "starts_at",
+          "ends_at",
+          "device_ids"
+        ],
+        "title": "SessionIn"
+      },
+      "SessionPatch": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "cancelled",
+              "no_show"
+            ],
+            "title": "Status",
+            "description": "Only a scheduled session can be cancelled or marked no-show. To complete one, POST .../complete."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "SessionPatch"
+      },
+      "SessionRow": {
+        "properties": {
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id"
+          },
+          "study_code": {
+            "type": "string",
+            "title": "Study Code"
+          },
+          "participant_code": {
+            "type": "string",
+            "title": "Participant Code"
+          },
+          "group_label": {
+            "type": "string",
+            "enum": [
+              "control",
+              "intervention"
+            ],
+            "title": "Group Label"
+          },
+          "visit_no": {
+            "type": "integer",
+            "title": "Visit No"
+          },
+          "researcher": {
+            "type": "string",
+            "title": "Researcher"
+          },
+          "room": {
+            "type": "string",
+            "title": "Room"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "duration_min": {
+            "type": "integer",
+            "title": "Duration Min"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "completed",
+              "cancelled",
+              "no_show"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "study_code",
+          "participant_code",
+          "group_label",
+          "visit_no",
+          "researcher",
+          "room",
+          "starts_at",
+          "ends_at",
+          "duration_min",
+          "status"
+        ],
+        "title": "SessionRow",
+        "description": "A session as the view lab.v_session_detail shows it."
+      },
+      "StudyOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "started_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Started On"
+          },
+          "ended_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended On"
+          },
+          "planned_visits": {
+            "type": "integer",
+            "title": "Planned Visits"
+          },
+          "target_n": {
+            "type": "integer",
+            "title": "Target N"
+          },
+          "enrolled": {
+            "type": "integer",
+            "title": "Enrolled"
+          },
+          "finished": {
+            "type": "integer",
+            "title": "Finished"
+          },
+          "in_progress": {
+            "type": "integer",
+            "title": "In Progress"
+          },
+          "not_started": {
+            "type": "integer",
+            "title": "Not Started"
+          },
+          "withdrawn": {
+            "type": "integer",
+            "title": "Withdrawn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "started_on",
+          "ended_on",
+          "planned_visits",
+          "target_n",
+          "enrolled",
+          "finished",
+          "in_progress",
+          "not_started",
+          "withdrawn"
+        ],
+        "title": "StudyOut"
+      },
+      "ThroughputRow": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "format": "date",
+            "title": "Month"
+          },
+          "study_code": {
+            "type": "string",
+            "title": "Study Code"
+          },
+          "sessions_completed": {
+            "type": "integer",
+            "title": "Sessions Completed"
+          },
+          "sessions_missed": {
+            "type": "integer",
+            "title": "Sessions Missed"
+          },
+          "recordings": {
+            "type": "integer",
+            "title": "Recordings"
+          },
+          "hours_recorded": {
+            "type": "number",
+            "title": "Hours Recorded"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "study_code",
+          "sessions_completed",
+          "sessions_missed",
+          "recordings",
+          "hours_recorded"
+        ],
+        "title": "ThroughputRow"
+      },
+      "TrialIn": {
+        "properties": {
+          "trial_no": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Trial No"
+          },
+          "condition": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Condition",
+            "examples": [
+              "hold_20_fb"
+            ]
+          },
+          "onset_s": {
+            "type": "number",
+            "maximum": 99999.999,
+            "minimum": 0.0,
+            "title": "Onset S"
+          },
+          "duration_s": {
+            "type": "number",
+            "maximum": 999.999,
+            "exclusiveMinimum": 0.0,
+            "title": "Duration S"
+          },
+          "valid": {
+            "type": "boolean",
+            "title": "Valid",
+            "default": true
+          },
+          "reject_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reject Reason"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureIn"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Features"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "trial_no",
+          "condition",
+          "onset_s",
+          "duration_s"
+        ],
+        "title": "TrialIn"
+      },
+      "TrialOut": {
+        "properties": {
+          "trial_id": {
+            "type": "integer",
+            "title": "Trial Id"
+          },
+          "trial_no": {
+            "type": "integer",
+            "title": "Trial No"
+          },
+          "condition": {
+            "type": "string",
+            "title": "Condition"
+          },
+          "onset_s": {
+            "type": "number",
+            "title": "Onset S"
+          },
+          "duration_s": {
+            "type": "number",
+            "title": "Duration S"
+          },
+          "valid": {
+            "type": "boolean",
+            "title": "Valid"
+          },
+          "reject_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reject Reason"
+          },
+          "features": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/FeatureValue"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Features",
+            "description": "Present only when the request asked for include_features=true."
+          }
+        },
+        "type": "object",
+        "required": [
+          "trial_id",
+          "trial_no",
+          "condition",
+          "onset_s",
+          "duration_s",
+          "valid",
+          "reject_reason"
+        ],
+        "title": "TrialOut"
+      },
+      "TrialsCreated": {
+        "properties": {
+          "recording_id": {
+            "type": "integer",
+            "title": "Recording Id"
+          },
+          "trials_created": {
+            "type": "integer",
+            "title": "Trials Created"
+          },
+          "features_created": {
+            "type": "integer",
+            "title": "Features Created"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recording_id",
+          "trials_created",
+          "features_created"
+        ],
+        "title": "TrialsCreated"
+      },
+      "TrialsIn": {
+        "properties": {
+          "trials": {
+            "items": {
+              "$ref": "#/components/schemas/TrialIn"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Trials"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "trials"
+        ],
+        "title": "TrialsIn"
+      },
+      "UncalibratedRow": {
+        "properties": {
+          "device_id": {
+            "type": "integer",
+            "title": "Device Id"
+          },
+          "serial_no": {
+            "type": "string",
+            "title": "Serial No"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "emg_amplifier",
+              "eeg_amplifier",
+              "dynamometer",
+              "stimulator"
+            ],
+            "title": "Kind"
+          },
+          "recordings": {
+            "type": "integer",
+            "title": "Recordings"
+          },
+          "first_day": {
+            "type": "string",
+            "format": "date",
+            "title": "First Day"
+          },
+          "last_day": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Day"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "serial_no",
+          "kind",
+          "recordings",
+          "first_day",
+          "last_day"
+        ],
+        "title": "UncalibratedRow"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "description": "A read key can call every GET; a write key can also create and change data.",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Is the API up?"
+    },
+    {
+      "name": "studies",
+      "description": "Studies and their participants."
+    },
+    {
+      "name": "participants",
+      "description": "Pseudonymised people."
+    },
+    {
+      "name": "researchers",
+      "description": "The people a session is booked with."
+    },
+    {
+      "name": "sessions",
+      "description": "A visit to the lab: room, time, researcher, devices."
+    },
+    {
+      "name": "recordings",
+      "description": "Files recorded in a session, their channels, trials and features."
+    },
+    {
+      "name": "devices",
+      "description": "Amplifiers, dynamometers, stimulators and their calibration."
+    },
+    {
+      "name": "reports",
+      "description": "Two ready-made reports."
+    }
+  ]
+}

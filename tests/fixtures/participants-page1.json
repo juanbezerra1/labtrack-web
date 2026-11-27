@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "code": "P0001",
+      "birth_year": 1984,
+      "sex": "F",
+      "dominant_hand": "right",
+      "consent_signed_on": "2024-04-09",
+      "withdrawn_on": null
+    },
+    {
+      "code": "P0002",
+      "birth_year": 1963,
+      "sex": "M",
+      "dominant_hand": "right",
+      "consent_signed_on": "2025-11-09",
+      "withdrawn_on": null
+    },
+    {
+      "code": "P0003",
+      "birth_year": 1966,
+      "sex": "M",
+      "dominant_hand": "right",
+      "consent_signed_on": "2024-05-05",
+      "withdrawn_on": null
+    }
+  ],
+  "next_cursor": "WzNd"
+}

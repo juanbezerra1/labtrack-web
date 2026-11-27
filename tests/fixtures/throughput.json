@@ -1,0 +1,394 @@
+[
+  {
+    "month": "2024-03-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 2,
+    "sessions_missed": 0,
+    "recordings": 4,
+    "hours_recorded": 0.4
+  },
+  {
+    "month": "2024-04-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 10,
+    "sessions_missed": 1,
+    "recordings": 20,
+    "hours_recorded": 1.81
+  },
+  {
+    "month": "2024-05-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 13,
+    "sessions_missed": 0,
+    "recordings": 26,
+    "hours_recorded": 2.63
+  },
+  {
+    "month": "2024-06-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 7,
+    "sessions_missed": 2,
+    "recordings": 14,
+    "hours_recorded": 1.31
+  },
+  {
+    "month": "2024-07-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 12,
+    "sessions_missed": 2,
+    "recordings": 24,
+    "hours_recorded": 2.27
+  },
+  {
+    "month": "2024-08-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 3,
+    "sessions_missed": 1,
+    "recordings": 6,
+    "hours_recorded": 0.57
+  },
+  {
+    "month": "2024-09-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 5,
+    "sessions_missed": 0,
+    "recordings": 10,
+    "hours_recorded": 0.9
+  },
+  {
+    "month": "2024-10-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 3,
+    "sessions_missed": 0,
+    "recordings": 6,
+    "hours_recorded": 0.51
+  },
+  {
+    "month": "2024-11-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 3,
+    "sessions_missed": 0,
+    "recordings": 6,
+    "hours_recorded": 0.66
+  },
+  {
+    "month": "2024-12-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 10,
+    "sessions_missed": 0,
+    "recordings": 20,
+    "hours_recorded": 1.82
+  },
+  {
+    "month": "2025-01-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 10,
+    "sessions_missed": 0,
+    "recordings": 20,
+    "hours_recorded": 1.91
+  },
+  {
+    "month": "2025-02-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 6,
+    "sessions_missed": 0,
+    "recordings": 12,
+    "hours_recorded": 1.23
+  },
+  {
+    "month": "2025-03-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 7,
+    "sessions_missed": 0,
+    "recordings": 14,
+    "hours_recorded": 1.33
+  },
+  {
+    "month": "2025-03-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 3,
+    "sessions_missed": 0,
+    "recordings": 6,
+    "hours_recorded": 0.58
+  },
+  {
+    "month": "2025-04-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 8,
+    "sessions_missed": 0,
+    "recordings": 16,
+    "hours_recorded": 1.57
+  },
+  {
+    "month": "2025-04-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 3,
+    "sessions_missed": 0,
+    "recordings": 6,
+    "hours_recorded": 0.56
+  },
+  {
+    "month": "2025-05-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 3,
+    "sessions_missed": 1,
+    "recordings": 6,
+    "hours_recorded": 0.53
+  },
+  {
+    "month": "2025-05-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 4,
+    "sessions_missed": 2,
+    "recordings": 8,
+    "hours_recorded": 0.81
+  },
+  {
+    "month": "2025-06-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 2,
+    "sessions_missed": 0,
+    "recordings": 4,
+    "hours_recorded": 0.38
+  },
+  {
+    "month": "2025-06-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 4,
+    "sessions_missed": 0,
+    "recordings": 8,
+    "hours_recorded": 0.71
+  },
+  {
+    "month": "2025-07-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 4,
+    "sessions_missed": 0,
+    "recordings": 8,
+    "hours_recorded": 0.74
+  },
+  {
+    "month": "2025-07-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 1,
+    "sessions_missed": 0,
+    "recordings": 2,
+    "hours_recorded": 0.18
+  },
+  {
+    "month": "2025-08-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 6,
+    "sessions_missed": 1,
+    "recordings": 12,
+    "hours_recorded": 1.08
+  },
+  {
+    "month": "2025-08-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 3,
+    "sessions_missed": 0,
+    "recordings": 6,
+    "hours_recorded": 0.61
+  },
+  {
+    "month": "2025-09-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 8,
+    "sessions_missed": 1,
+    "recordings": 16,
+    "hours_recorded": 1.43
+  },
+  {
+    "month": "2025-09-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 6,
+    "sessions_missed": 0,
+    "recordings": 12,
+    "hours_recorded": 1.13
+  },
+  {
+    "month": "2025-09-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 7,
+    "sessions_missed": 0,
+    "recordings": 14,
+    "hours_recorded": 1.29
+  },
+  {
+    "month": "2025-10-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 2,
+    "sessions_missed": 0,
+    "recordings": 4,
+    "hours_recorded": 0.39
+  },
+  {
+    "month": "2025-10-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 8,
+    "sessions_missed": 0,
+    "recordings": 16,
+    "hours_recorded": 1.45
+  },
+  {
+    "month": "2025-10-01",
+    "study_code": "FFB-01",
+    "sessions_completed": 2,
+    "sessions_missed": 1,
+    "recordings": 4,
+    "hours_recorded": 0.3
+  },
+  {
+    "month": "2025-11-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 4,
+    "sessions_missed": 0,
+    "recordings": 8,
+    "hours_recorded": 0.74
+  },
+  {
+    "month": "2025-12-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 2,
+    "sessions_missed": 0,
+    "recordings": 4,
+    "hours_recorded": 0.35
+  },
+  {
+    "month": "2025-12-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 5,
+    "sessions_missed": 0,
+    "recordings": 10,
+    "hours_recorded": 0.93
+  },
+  {
+    "month": "2026-01-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 2,
+    "sessions_missed": 0,
+    "recordings": 4,
+    "hours_recorded": 0.35
+  },
+  {
+    "month": "2026-01-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 3,
+    "sessions_missed": 1,
+    "recordings": 6,
+    "hours_recorded": 0.61
+  },
+  {
+    "month": "2026-02-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 2,
+    "sessions_missed": 0,
+    "recordings": 4,
+    "hours_recorded": 0.41
+  },
+  {
+    "month": "2026-02-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 7,
+    "sessions_missed": 2,
+    "recordings": 14,
+    "hours_recorded": 1.46
+  },
+  {
+    "month": "2026-03-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 4,
+    "sessions_missed": 1,
+    "recordings": 8,
+    "hours_recorded": 0.76
+  },
+  {
+    "month": "2026-03-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 6,
+    "sessions_missed": 0,
+    "recordings": 12,
+    "hours_recorded": 1.07
+  },
+  {
+    "month": "2026-04-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 5,
+    "sessions_missed": 1,
+    "recordings": 10,
+    "hours_recorded": 0.92
+  },
+  {
+    "month": "2026-05-01",
+    "study_code": "EEG-02",
+    "sessions_completed": 1,
+    "sessions_missed": 0,
+    "recordings": 2,
+    "hours_recorded": 0.17
+  },
+  {
+    "month": "2026-05-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 3,
+    "sessions_missed": 0,
+    "recordings": 6,
+    "hours_recorded": 0.66
+  },
+  {
+    "month": "2026-06-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 2,
+    "sessions_missed": 2,
+    "recordings": 4,
+    "hours_recorded": 0.38
+  },
+  {
+    "month": "2026-07-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 3,
+    "sessions_missed": 1,
+    "recordings": 6,
+    "hours_recorded": 0.59
+  },
+  {
+    "month": "2026-08-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 5,
+    "sessions_missed": 0,
+    "recordings": 10,
+    "hours_recorded": 1.01
+  },
+  {
+    "month": "2026-09-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 3,
+    "sessions_missed": 0,
+    "recordings": 6,
+    "hours_recorded": 0.57
+  },
+  {
+    "month": "2026-10-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 8,
+    "sessions_missed": 2,
+    "recordings": 16,
+    "hours_recorded": 1.47
+  },
+  {
+    "month": "2026-11-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 0,
+    "sessions_missed": 0,
+    "recordings": 0,
+    "hours_recorded": 0
+  },
+  {
+    "month": "2026-12-01",
+    "study_code": "EMG-03",
+    "sessions_completed": 0,
+    "sessions_missed": 0,
+    "recordings": 0,
+    "hours_recorded": 0
+  }
+]

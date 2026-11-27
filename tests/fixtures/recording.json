@@ -1,0 +1,42 @@
+{
+  "recording_id": 459,
+  "session_id": 252,
+  "device_id": 15,
+  "device_serial": "SN-EMG-05",
+  "modality": "emg",
+  "block_no": 1,
+  "sampling_rate_hz": 2000,
+  "n_channels": 4,
+  "recorded_at": "2026-10-29T11:07:00Z",
+  "duration_s": 352,
+  "size_bytes": 11268096,
+  "sha256": "936e123abba524932e851509f0f7130f2bd88d5109ec4b1dded1efb2646fd764",
+  "storage_uri": "s3://labtrack-demo/EMG-03/P0010/visit3_emg_b1.edf",
+  "qc": "pending",
+  "n_trials": 29,
+  "n_valid_trials": 28,
+  "valid_pct": 96.6,
+  "device_calibrated": true,
+  "channels": [
+    {
+      "channel_no": 1,
+      "label": "biceps",
+      "unit": "uV"
+    },
+    {
+      "channel_no": 2,
+      "label": "triceps",
+      "unit": "uV"
+    },
+    {
+      "channel_no": 3,
+      "label": "flexor_carpi",
+      "unit": "uV"
+    },
+    {
+      "channel_no": 4,
+      "label": "extensor_carpi",
+      "unit": "uV"
+    }
+  ]
+}

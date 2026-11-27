@@ -1,0 +1,57 @@
+{
+  "items": [
+    {
+      "session_id": 261,
+      "study_code": "EMG-03",
+      "participant_code": "P0043",
+      "group_label": "intervention",
+      "visit_no": 4,
+      "researcher": "Olivia Klein",
+      "room": "R05",
+      "starts_at": "2026-12-07T11:05:00Z",
+      "ends_at": "2026-12-07T12:20:00Z",
+      "duration_min": 75,
+      "status": "scheduled"
+    },
+    {
+      "session_id": 260,
+      "study_code": "EMG-03",
+      "participant_code": "P0043",
+      "group_label": "intervention",
+      "visit_no": 3,
+      "researcher": "Carla Gomes",
+      "room": "R05",
+      "starts_at": "2026-11-24T11:09:00Z",
+      "ends_at": "2026-11-24T12:31:00Z",
+      "duration_min": 82,
+      "status": "scheduled"
+    },
+    {
+      "session_id": 259,
+      "study_code": "EMG-03",
+      "participant_code": "P0010",
+      "group_label": "intervention",
+      "visit_no": 5,
+      "researcher": "Elisa Moraes",
+      "room": "R05",
+      "starts_at": "2026-11-23T11:04:00Z",
+      "ends_at": "2026-11-23T12:38:00Z",
+      "duration_min": 94,
+      "status": "scheduled"
+    },
+    {
+      "session_id": 258,
+      "study_code": "EMG-03",
+      "participant_code": "P0010",
+      "group_label": "intervention",
+      "visit_no": 4,
+      "researcher": "Carla Gomes",
+      "room": "R05",
+      "starts_at": "2026-11-12T11:09:00Z",
+      "ends_at": "2026-11-12T12:39:00Z",
+      "duration_min": 90,
+      "status": "scheduled"
+    }
+  ],
+  "next_cursor": "WyIyMDI2LTExLTEyVDExOjA5OjAwKzAwOjAwIiwyNThd"
+}

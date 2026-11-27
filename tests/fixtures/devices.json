@@ -1,0 +1,269 @@
+{
+  "as_of": "2026-11-27",
+  "items": [
+    {
+      "device_id": 1,
+      "kind": "dynamometer",
+      "model": "Acme Grip-100",
+      "serial_no": "SN-DYN-01",
+      "home_room": "R01",
+      "last_passed_on": "2026-09-13",
+      "valid_until": "2027-01-11",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 2,
+      "kind": "dynamometer",
+      "model": "Acme Grip-100",
+      "serial_no": "SN-DYN-02",
+      "home_room": "R02",
+      "last_passed_on": "2026-05-01",
+      "valid_until": "2026-08-29",
+      "calibration_status": "overdue",
+      "days_overdue": 90
+    },
+    {
+      "device_id": 3,
+      "kind": "dynamometer",
+      "model": "Acme Grip-100",
+      "serial_no": "SN-DYN-03",
+      "home_room": "R03",
+      "last_passed_on": "2026-09-13",
+      "valid_until": "2027-01-11",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 4,
+      "kind": "dynamometer",
+      "model": "Acme Grip-100",
+      "serial_no": "SN-DYN-04",
+      "home_room": "R04",
+      "last_passed_on": "2026-10-28",
+      "valid_until": "2027-02-25",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 5,
+      "kind": "dynamometer",
+      "model": "Acme Grip-100",
+      "serial_no": "SN-DYN-05",
+      "home_room": "R05",
+      "last_passed_on": "2026-09-13",
+      "valid_until": "2027-01-11",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 6,
+      "kind": "dynamometer",
+      "model": "Acme Grip-100",
+      "serial_no": "SN-DYN-06",
+      "home_room": "R06",
+      "last_passed_on": "2026-10-28",
+      "valid_until": "2027-02-25",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 7,
+      "kind": "eeg_amplifier",
+      "model": "Acme EEG-32",
+      "serial_no": "SN-EEG-01",
+      "home_room": "R01",
+      "last_passed_on": "2026-08-31",
+      "valid_until": "2026-12-29",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 8,
+      "kind": "eeg_amplifier",
+      "model": "Acme EEG-32",
+      "serial_no": "SN-EEG-02",
+      "home_room": "R02",
+      "last_passed_on": "2026-08-31",
+      "valid_until": "2026-12-29",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 9,
+      "kind": "eeg_amplifier",
+      "model": "Acme EEG-32",
+      "serial_no": "SN-EEG-03",
+      "home_room": "R03",
+      "last_passed_on": "2026-08-31",
+      "valid_until": "2026-12-29",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 10,
+      "kind": "eeg_amplifier",
+      "model": "Acme EEG-32",
+      "serial_no": "SN-EEG-04",
+      "home_room": "R04",
+      "last_passed_on": "2026-03-04",
+      "valid_until": "2026-07-02",
+      "calibration_status": "overdue",
+      "days_overdue": 148
+    },
+    {
+      "device_id": 11,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-01",
+      "home_room": "R01",
+      "last_passed_on": "2026-10-08",
+      "valid_until": "2027-02-05",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 12,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-02",
+      "home_room": "R02",
+      "last_passed_on": "2026-08-16",
+      "valid_until": "2026-12-14",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 13,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-03",
+      "home_room": "R03",
+      "last_passed_on": "2026-09-22",
+      "valid_until": "2027-01-20",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 14,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-04",
+      "home_room": "R04",
+      "last_passed_on": "2026-10-29",
+      "valid_until": "2027-02-26",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 15,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-05",
+      "home_room": "R05",
+      "last_passed_on": "2026-09-06",
+      "valid_until": "2027-01-04",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 16,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-06",
+      "home_room": "R06",
+      "last_passed_on": "2026-07-15",
+      "valid_until": "2026-11-12",
+      "calibration_status": "overdue",
+      "days_overdue": 15
+    },
+    {
+      "device_id": 17,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-07",
+      "home_room": "R01",
+      "last_passed_on": "2026-08-21",
+      "valid_until": "2026-12-19",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 18,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-08",
+      "home_room": "R02",
+      "last_passed_on": null,
+      "valid_until": null,
+      "calibration_status": "never_calibrated",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 19,
+      "kind": "stimulator",
+      "model": "Acme Stim-3k",
+      "serial_no": "SN-STM-01",
+      "home_room": "R01",
+      "last_passed_on": "2026-08-16",
+      "valid_until": "2026-12-14",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 20,
+      "kind": "stimulator",
+      "model": "Acme Stim-3k",
+      "serial_no": "SN-STM-02",
+      "home_room": "R02",
+      "last_passed_on": "2026-04-18",
+      "valid_until": "2026-08-16",
+      "calibration_status": "overdue",
+      "days_overdue": 103
+    },
+    {
+      "device_id": 21,
+      "kind": "stimulator",
+      "model": "Acme Stim-3k",
+      "serial_no": "SN-STM-03",
+      "home_room": "R03",
+      "last_passed_on": "2026-09-15",
+      "valid_until": "2027-01-13",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 22,
+      "kind": "stimulator",
+      "model": "Acme Stim-3k",
+      "serial_no": "SN-STM-04",
+      "home_room": "R04",
+      "last_passed_on": "2026-08-16",
+      "valid_until": "2026-12-14",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 23,
+      "kind": "stimulator",
+      "model": "Acme Stim-3k",
+      "serial_no": "SN-STM-05",
+      "home_room": "R05",
+      "last_passed_on": "2026-10-15",
+      "valid_until": "2027-02-12",
+      "calibration_status": "ok",
+      "days_overdue": 0
+    },
+    {
+      "device_id": 24,
+      "kind": "stimulator",
+      "model": "Acme Stim-3k",
+      "serial_no": "SN-STM-06",
+      "home_room": "R06",
+      "last_passed_on": "2025-12-19",
+      "valid_until": "2026-04-18",
+      "calibration_status": "retired",
+      "days_overdue": 223
+    }
+  ]
+}

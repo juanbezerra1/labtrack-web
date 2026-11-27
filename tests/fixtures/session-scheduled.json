@@ -1,0 +1,32 @@
+{
+  "session_id": 261,
+  "study_code": "EMG-03",
+  "participant_code": "P0043",
+  "group_label": "intervention",
+  "visit_no": 4,
+  "researcher": "Olivia Klein",
+  "room": "R05",
+  "starts_at": "2026-12-07T11:05:00Z",
+  "ends_at": "2026-12-07T12:20:00Z",
+  "duration_min": 75,
+  "status": "scheduled",
+  "researcher_id": 2,
+  "protocol_version": "v3",
+  "notes": {
+    "issues": [
+      "stimulator_reset"
+    ],
+    "room_temp_c": 23.9
+  },
+  "created_at": "2026-11-27T11:20:09.480929Z",
+  "updated_at": "2026-11-27T11:20:09.480929Z",
+  "devices": [
+    {
+      "device_id": 15,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-05"
+    }
+  ],
+  "recordings": []
+}

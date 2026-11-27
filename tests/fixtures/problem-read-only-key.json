@@ -1,0 +1,7 @@
+{
+  "type": "urn:labtrack-api:problem:read-only-key",
+  "title": "This key may only read",
+  "status": 403,
+  "detail": "The key 'reader' has the read scope; this needs write.",
+  "instance": "/sessions/9007199254740991"
+}
