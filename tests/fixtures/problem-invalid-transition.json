@@ -1,0 +1,7 @@
+{
+  "type": "urn:labtrack-api:problem:invalid-transition",
+  "title": "Only a scheduled session can change status",
+  "status": 409,
+  "detail": "Session 252 is completed.",
+  "instance": "/sessions/252"
+}

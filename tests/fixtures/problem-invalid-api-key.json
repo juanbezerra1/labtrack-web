@@ -1,0 +1,6 @@
+{
+  "type": "urn:labtrack-api:problem:invalid-api-key",
+  "title": "The API key is not valid",
+  "status": 401,
+  "instance": "/studies"
+}

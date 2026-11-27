@@ -1,0 +1,41 @@
+[
+  {
+    "code": "EEG-02",
+    "title": "Visual stimulus size and motor execution",
+    "started_on": "2025-02-03",
+    "ended_on": "2026-08-28",
+    "planned_visits": 4,
+    "target_n": 24,
+    "enrolled": 14,
+    "finished": 13,
+    "in_progress": 0,
+    "not_started": 0,
+    "withdrawn": 1
+  },
+  {
+    "code": "EMG-03",
+    "title": "Biceps EMG during a fatigue protocol",
+    "started_on": "2025-09-01",
+    "ended_on": null,
+    "planned_visits": 4,
+    "target_n": 14,
+    "enrolled": 19,
+    "finished": 13,
+    "in_progress": 4,
+    "not_started": 1,
+    "withdrawn": 1
+  },
+  {
+    "code": "FFB-01",
+    "title": "Force feedback for myoelectric control",
+    "started_on": "2024-03-04",
+    "ended_on": "2025-12-19",
+    "planned_visits": 4,
+    "target_n": 31,
+    "enrolled": 28,
+    "finished": 27,
+    "in_progress": 1,
+    "not_started": 0,
+    "withdrawn": 0
+  }
+]

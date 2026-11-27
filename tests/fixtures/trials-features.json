@@ -1,0 +1,411 @@
+{
+  "items": [
+    {
+      "trial_id": 12849,
+      "trial_no": 1,
+      "condition": "fatigue_pre",
+      "onset_s": 2.273,
+      "duration_s": 6.054,
+      "valid": true,
+      "reject_reason": null,
+      "features": [
+        {
+          "channel_no": 1,
+          "feature": "rms",
+          "unit": "uV",
+          "value": 201.159
+        },
+        {
+          "channel_no": 1,
+          "feature": "mav",
+          "unit": "uV",
+          "value": 138.781
+        },
+        {
+          "channel_no": 1,
+          "feature": "wl",
+          "unit": "uV",
+          "value": 13169.806
+        },
+        {
+          "channel_no": 1,
+          "feature": "zc",
+          "unit": "count",
+          "value": 80.307
+        },
+        {
+          "channel_no": 1,
+          "feature": "ssc",
+          "unit": "count",
+          "value": 96.154
+        },
+        {
+          "channel_no": 1,
+          "feature": "mnf",
+          "unit": "Hz",
+          "value": 84.219
+        },
+        {
+          "channel_no": 1,
+          "feature": "mdf",
+          "unit": "Hz",
+          "value": 72.809
+        },
+        {
+          "channel_no": 1,
+          "feature": "iemg",
+          "unit": "uV*s",
+          "value": 865.594
+        },
+        {
+          "channel_no": 2,
+          "feature": "rms",
+          "unit": "uV",
+          "value": 121.474
+        },
+        {
+          "channel_no": 2,
+          "feature": "mav",
+          "unit": "uV",
+          "value": 95.411
+        },
+        {
+          "channel_no": 2,
+          "feature": "wl",
+          "unit": "uV",
+          "value": 7362.312
+        },
+        {
+          "channel_no": 2,
+          "feature": "zc",
+          "unit": "count",
+          "value": 74.736
+        },
+        {
+          "channel_no": 2,
+          "feature": "ssc",
+          "unit": "count",
+          "value": 100.173
+        },
+        {
+          "channel_no": 2,
+          "feature": "mnf",
+          "unit": "Hz",
+          "value": 82.789
+        },
+        {
+          "channel_no": 2,
+          "feature": "mdf",
+          "unit": "Hz",
+          "value": 63.958
+        },
+        {
+          "channel_no": 2,
+          "feature": "iemg",
+          "unit": "uV*s",
+          "value": 560.993
+        },
+        {
+          "channel_no": 3,
+          "feature": "rms",
+          "unit": "uV",
+          "value": 173.378
+        },
+        {
+          "channel_no": 3,
+          "feature": "mav",
+          "unit": "uV",
+          "value": 131.437
+        },
+        {
+          "channel_no": 3,
+          "feature": "wl",
+          "unit": "uV",
+          "value": 10086.887
+        },
+        {
+          "channel_no": 3,
+          "feature": "zc",
+          "unit": "count",
+          "value": 69.206
+        },
+        {
+          "channel_no": 3,
+          "feature": "ssc",
+          "unit": "count",
+          "value": 87.353
+        },
+        {
+          "channel_no": 3,
+          "feature": "mnf",
+          "unit": "Hz",
+          "value": 85.535
+        },
+        {
+          "channel_no": 3,
+          "feature": "mdf",
+          "unit": "Hz",
+          "value": 63.257
+        },
+        {
+          "channel_no": 3,
+          "feature": "iemg",
+          "unit": "uV*s",
+          "value": 765.548
+        },
+        {
+          "channel_no": 4,
+          "feature": "rms",
+          "unit": "uV",
+          "value": 120.059
+        },
+        {
+          "channel_no": 4,
+          "feature": "mav",
+          "unit": "uV",
+          "value": 95.819
+        },
+        {
+          "channel_no": 4,
+          "feature": "wl",
+          "unit": "uV",
+          "value": 9339.449
+        },
+        {
+          "channel_no": 4,
+          "feature": "zc",
+          "unit": "count",
+          "value": 73.305
+        },
+        {
+          "channel_no": 4,
+          "feature": "ssc",
+          "unit": "count",
+          "value": 93.979
+        },
+        {
+          "channel_no": 4,
+          "feature": "mnf",
+          "unit": "Hz",
+          "value": 83.383
+        },
+        {
+          "channel_no": 4,
+          "feature": "mdf",
+          "unit": "Hz",
+          "value": 75.257
+        },
+        {
+          "channel_no": 4,
+          "feature": "iemg",
+          "unit": "uV*s",
+          "value": 603.029
+        }
+      ]
+    },
+    {
+      "trial_id": 12850,
+      "trial_no": 2,
+      "condition": "fatigue_pre",
+      "onset_s": 14.048,
+      "duration_s": 6.228,
+      "valid": true,
+      "reject_reason": null,
+      "features": [
+        {
+          "channel_no": 1,
+          "feature": "rms",
+          "unit": "uV",
+          "value": 200.103
+        },
+        {
+          "channel_no": 1,
+          "feature": "mav",
+          "unit": "uV",
+          "value": 150.814
+        },
+        {
+          "channel_no": 1,
+          "feature": "wl",
+          "unit": "uV",
+          "value": 12613.748
+        },
+        {
+          "channel_no": 1,
+          "feature": "zc",
+          "unit": "count",
+          "value": 78.093
+        },
+        {
+          "channel_no": 1,
+          "feature": "ssc",
+          "unit": "count",
+          "value": 91.615
+        },
+        {
+          "channel_no": 1,
+          "feature": "mnf",
+          "unit": "Hz",
+          "value": 84.212
+        },
+        {
+          "channel_no": 1,
+          "feature": "mdf",
+          "unit": "Hz",
+          "value": 63.005
+        },
+        {
+          "channel_no": 1,
+          "feature": "iemg",
+          "unit": "uV*s",
+          "value": 957.488
+        },
+        {
+          "channel_no": 2,
+          "feature": "rms",
+          "unit": "uV",
+          "value": 113.64
+        },
+        {
+          "channel_no": 2,
+          "feature": "mav",
+          "unit": "uV",
+          "value": 88.29
+        },
+        {
+          "channel_no": 2,
+          "feature": "wl",
+          "unit": "uV",
+          "value": 8246.02
+        },
+        {
+          "channel_no": 2,
+          "feature": "zc",
+          "unit": "count",
+          "value": 81.69
+        },
+        {
+          "channel_no": 2,
+          "feature": "ssc",
+          "unit": "count",
+          "value": 85.711
+        },
+        {
+          "channel_no": 2,
+          "feature": "mnf",
+          "unit": "Hz",
+          "value": 84.065
+        },
+        {
+          "channel_no": 2,
+          "feature": "mdf",
+          "unit": "Hz",
+          "value": 67.072
+        },
+        {
+          "channel_no": 2,
+          "feature": "iemg",
+          "unit": "uV*s",
+          "value": 494.912
+        },
+        {
+          "channel_no": 3,
+          "feature": "rms",
+          "unit": "uV",
+          "value": 167.244
+        },
+        {
+          "channel_no": 3,
+          "feature": "mav",
+          "unit": "uV",
+          "value": 115.288
+        },
+        {
+          "channel_no": 3,
+          "feature": "wl",
+          "unit": "uV",
+          "value": 11046.319
+        },
+        {
+          "channel_no": 3,
+          "feature": "zc",
+          "unit": "count",
+          "value": 69.752
+        },
+        {
+          "channel_no": 3,
+          "feature": "ssc",
+          "unit": "count",
+          "value": 97.874
+        },
+        {
+          "channel_no": 3,
+          "feature": "mnf",
+          "unit": "Hz",
+          "value": 79.023
+        },
+        {
+          "channel_no": 3,
+          "feature": "mdf",
+          "unit": "Hz",
+          "value": 66.87
+        },
+        {
+          "channel_no": 3,
+          "feature": "iemg",
+          "unit": "uV*s",
+          "value": 803.994
+        },
+        {
+          "channel_no": 4,
+          "feature": "rms",
+          "unit": "uV",
+          "value": 134.596
+        },
+        {
+          "channel_no": 4,
+          "feature": "mav",
+          "unit": "uV",
+          "value": 107.167
+        },
+        {
+          "channel_no": 4,
+          "feature": "wl",
+          "unit": "uV",
+          "value": 8528.151
+        },
+        {
+          "channel_no": 4,
+          "feature": "zc",
+          "unit": "count",
+          "value": 78.829
+        },
+        {
+          "channel_no": 4,
+          "feature": "ssc",
+          "unit": "count",
+          "value": 92.214
+        },
+        {
+          "channel_no": 4,
+          "feature": "mnf",
+          "unit": "Hz",
+          "value": 75.976
+        },
+        {
+          "channel_no": 4,
+          "feature": "mdf",
+          "unit": "Hz",
+          "value": 68.991
+        },
+        {
+          "channel_no": 4,
+          "feature": "iemg",
+          "unit": "uV*s",
+          "value": 654.922
+        }
+      ]
+    }
+  ],
+  "next_cursor": "WzJd"
+}

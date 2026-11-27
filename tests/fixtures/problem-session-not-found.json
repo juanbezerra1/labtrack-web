@@ -1,0 +1,7 @@
+{
+  "type": "urn:labtrack-api:problem:session-not-found",
+  "title": "There is no such session",
+  "status": 404,
+  "detail": "There is no session 9007199254740991.",
+  "instance": "/sessions/9007199254740991"
+}

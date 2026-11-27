@@ -1,0 +1,8 @@
+{
+  "type": "urn:labtrack-api:problem:visit-already-exists",
+  "title": "This participant already has that visit number in this study",
+  "status": 409,
+  "detail": "Key (study_id, participant_id, visit_no)=(3, 43, 4) already exists.",
+  "instance": "/sessions",
+  "constraint": "session_visit_unique"
+}

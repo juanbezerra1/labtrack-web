@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "study_code": "EMG-03",
+      "participant_code": "P0002",
+      "group_label": "intervention",
+      "enrolled_on": "2025-11-09",
+      "planned_visits": 4,
+      "completed_visits": 4,
+      "scheduled_visits": 0,
+      "missed_visits": 0,
+      "last_completed_at": "2025-12-19T11:05:00Z",
+      "progress": "finished"
+    },
+    {
+      "study_code": "EMG-03",
+      "participant_code": "P0010",
+      "group_label": "intervention",
+      "enrolled_on": "2026-10-14",
+      "planned_visits": 4,
+      "completed_visits": 2,
+      "scheduled_visits": 2,
+      "missed_visits": 1,
+      "last_completed_at": "2026-10-29T11:02:00Z",
+      "progress": "in_progress"
+    },
+    {
+      "study_code": "EMG-03",
+      "participant_code": "P0011",
+      "group_label": "intervention",
+      "enrolled_on": "2025-09-14",
+      "planned_visits": 4,
+      "completed_visits": 4,
+      "scheduled_visits": 0,
+      "missed_visits": 0,
+      "last_completed_at": "2025-10-27T11:05:00Z",
+      "progress": "finished"
+    }
+  ],
+  "next_cursor": "WzExXQ"
+}

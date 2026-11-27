@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24", "26"]
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Types
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Formatting
+        run: npm run format:check
+
+      # The tests run with the clock of Tokyo, not of the lab, on purpose (see vite.config.ts).
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+  # The same tests again, with the browser in the lab's own time zone and in one with a half-hour offset.
+  time-zones:
+    name: tests in other time zones
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tz: [America/Sao_Paulo, UTC, Asia/Kolkata]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tests in ${{ matrix.tz }}
+        run: npm test
+        env:
+          LABTRACK_TEST_TZ: ${{ matrix.tz }}

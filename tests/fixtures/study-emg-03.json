@@ -1,0 +1,13 @@
+{
+  "code": "EMG-03",
+  "title": "Biceps EMG during a fatigue protocol",
+  "started_on": "2025-09-01",
+  "ended_on": null,
+  "planned_visits": 4,
+  "target_n": 14,
+  "enrolled": 19,
+  "finished": 13,
+  "in_progress": 4,
+  "not_started": 1,
+  "withdrawn": 1
+}

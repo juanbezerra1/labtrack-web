@@ -1,0 +1,54 @@
+{
+  "session_id": 252,
+  "study_code": "EMG-03",
+  "participant_code": "P0010",
+  "group_label": "intervention",
+  "visit_no": 3,
+  "researcher": "Rafael Horta",
+  "room": "R05",
+  "starts_at": "2026-10-29T11:02:00Z",
+  "ends_at": "2026-10-29T12:36:00Z",
+  "duration_min": 94,
+  "status": "completed",
+  "researcher_id": 11,
+  "protocol_version": "v3",
+  "notes": {
+    "room_temp_c": 21.9
+  },
+  "created_at": "2026-11-27T11:20:09.480929Z",
+  "updated_at": "2026-11-27T11:20:09.480929Z",
+  "devices": [
+    {
+      "device_id": 15,
+      "kind": "emg_amplifier",
+      "model": "Acme EMG-8",
+      "serial_no": "SN-EMG-05"
+    }
+  ],
+  "recordings": [
+    {
+      "recording_id": 459,
+      "device_id": 15,
+      "modality": "emg",
+      "block_no": 1,
+      "recorded_at": "2026-10-29T11:07:00Z",
+      "duration_s": 352,
+      "qc": "pending",
+      "n_trials": 29,
+      "n_valid_trials": 28,
+      "valid_pct": 96.6
+    },
+    {
+      "recording_id": 460,
+      "device_id": 15,
+      "modality": "emg",
+      "block_no": 2,
+      "recorded_at": "2026-10-29T11:35:00Z",
+      "duration_s": 364,
+      "qc": "pending",
+      "n_trials": 30,
+      "n_valid_trials": 29,
+      "valid_pct": 96.7
+    }
+  ]
+}

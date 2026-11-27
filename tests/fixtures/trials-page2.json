@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "trial_id": 12852,
+      "trial_no": 4,
+      "condition": "fatigue_pre",
+      "onset_s": 38.868,
+      "duration_s": 6.381,
+      "valid": true,
+      "reject_reason": null,
+      "features": null
+    },
+    {
+      "trial_id": 12853,
+      "trial_no": 5,
+      "condition": "fatigue_pre",
+      "onset_s": 51.123,
+      "duration_s": 6.067,
+      "valid": false,
+      "reject_reason": "electrode_noise",
+      "features": null
+    },
+    {
+      "trial_id": 12854,
+      "trial_no": 6,
+      "condition": "fatigue_pre",
+      "onset_s": 62.76,
+      "duration_s": 5.865,
+      "valid": true,
+      "reject_reason": null,
+      "features": null
+    }
+  ],
+  "next_cursor": "WzZd"
+}
