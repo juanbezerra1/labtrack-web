@@ -204,8 +204,8 @@ build is a key for everyone.
   not a person at a dashboard; [labtrack-api](https://github.com/juanbezerra1/labtrack-api) has a guided tour for them.
 - **Where it has been run.** Linux, and Chrome (driven by scripts that are not in this repository). The tests passed on Node
   22.22.2, 22.23.5, 24.15.0, 24.22.3 and 26.13.1 (not on 20: jsdom 31 does not load there), and in six time zones, on
-  that machine. Not run: Windows, GitHub Actions (the workflow is
-  written, not yet seen green), Firefox, Safari, a screen reader, a real nginx.
+  that machine. The workflow ran on GitHub on 27 November 2026, on the first commit, and the run is green (Node 22, 24
+  and 26, and three time zones). Not run: Windows, Firefox, Safari, a screen reader, a real nginx.
 - **Clock changes of the past.** Brazil has had no summer time since 2019, so nothing in 2026 depends on this: the form
   and the filters give the right offset for any day, the hour that was skipped is not refused, and on the one midnight
   that did not exist, "from that day" starts an hour early.

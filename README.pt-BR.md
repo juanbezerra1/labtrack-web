@@ -211,8 +211,8 @@ nunca uma chave, já que uma chave num build é uma chave para todo mundo.
   pessoa num painel; o [labtrack-api](https://github.com/juanbezerra1/labtrack-api) tem um passeio guiado para elas.
 - **Onde ele rodou.** Linux, e Chrome (conduzido por scripts que não estão neste repositório). Os testes passaram no Node
   22.22.2, 22.23.5, 24.15.0, 24.22.3 e 26.13.1 (no 20 não: o jsdom 31 não carrega lá), e em seis fusos horários, nessa
-  máquina. Não rodaram: Windows, GitHub Actions (o workflow está
-  escrito, ainda não visto verde), Firefox, Safari, um leitor de tela, um nginx de verdade.
+  máquina. O workflow rodou no GitHub em 27 de novembro de 2026, no primeiro commit, e a execução está verde (Node 22, 24
+  e 26, e três fusos horários). Não rodaram: Windows, Firefox, Safari, um leitor de tela, um nginx de verdade.
 - **Mudanças de horário do passado.** O Brasil não tem horário de verão desde 2019, então nada de 2026 depende disto: o
   formulário e os filtros dão o deslocamento certo para qualquer dia, a hora que foi pulada não é recusada, e na única
   meia-noite que não existiu, "a partir daquele dia" começa uma hora mais cedo.
